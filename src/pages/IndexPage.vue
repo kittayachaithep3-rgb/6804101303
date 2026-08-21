@@ -9,7 +9,7 @@
       <q-input filled type="number" v-model="age" label="Your age *" />
       
       <!-- I accept the license and terms -->
-      <q-toggle v-model="accept" label="I accept the license and terms" />
+      <q-toggle v-model="accept" label="I accept the license and terms (我接受许可和条款语言)" />
       
       <!-- ปุ่ม SUBMIT และ RESET -->
       <div>
