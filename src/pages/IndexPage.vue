@@ -1,11 +1,12 @@
 <template>
   <q-page class="q-pa-md">
-    <q-form class="q-gutter-md" style="max-width: 600px">
+    <!-- ผูก @submit และ @reset ตรงนี้ -->
+    <q-form @submit="onSubmit" @reset="onReset" class="q-gutter-md" style="max-width: 600px">
       <!-- Your name * และ hint="Name and surname" -->
       <q-input filled v-model="name" label="Your name *" hint="Name and surname" />
       
-      <!-- Your age * -->
-      <q-input filled type="number" v-model="age" label="Your age*" />
+      <!-- Your age * (ลบสระอัมส่วนเกินออก) -->
+      <q-input filled type="number" v-model="age" label="Your age *" />
       
       <!-- I accept the license and terms -->
       <q-toggle v-model="accept" label="I accept the license and terms" />
@@ -21,8 +22,30 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useQuasar } from 'quasar'
 
+const $q = useQuasar()
 const name = ref('')
 const age = ref(null)
 const accept = ref(false)
+
+function onSubmit () {
+  if (accept.value !== true) {
+    $q.notify({
+      type: 'negative',
+      message: 'You need to accept the license and terms first'
+    })
+  } else {
+    $q.notify({
+      type: 'positive',
+      message: 'Submitted successfully'
+    })
+  }
+}
+
+function onReset () {
+  name.value = ''
+  age.value = null
+  accept.value = false
+}
 </script>
